@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LuisIllescasSem5.Views.vAgregarPersona"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="vAgregarPersona"
+    BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="35" Spacing="25">
+
+            <Label
+                Text="Agregar Persona"
+                FontSize="22"
+                TextColor="Black"
+                HorizontalOptions="Center"
+                Margin="0,25,0,15" />
+
+            <Grid ColumnDefinitions="90,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  RowSpacing="15">
+
+                <Label
+                    Text="Nombre"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    TextColor="Black"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="txtNombre"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Placeholder="Ingresa el nombre"
+                    PlaceholderColor="#BDBDBD"
+                    TextColor="Black"
+                    BackgroundColor="White" />
+
+                <Label
+                    Text="Apellido"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    TextColor="Black"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="txtApellido"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Placeholder="Ingresa el apellido"
+                    PlaceholderColor="#BDBDBD"
+                    TextColor="Black"
+                    BackgroundColor="White" />
+
+                <Label
+                    Text="Edad"
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    TextColor="Black"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="txtEdad"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Placeholder="Ingresa la edad"
+                    PlaceholderColor="#BDBDBD"
+                    TextColor="Black"
+                    Keyboard="Numeric"
+                    BackgroundColor="White" />
+
+            </Grid>
+
+            <Button
+                Text="Agregar persona"
+                BackgroundColor="#5B4BE7"
+                TextColor="White"
+                CornerRadius="6"
+                HeightRequest="45"
+                Clicked="btnAgregar_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

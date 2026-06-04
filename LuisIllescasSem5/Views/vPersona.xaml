@@ -1,70 +1,191 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage 
+<ContentPage
+    x:Class="LuisIllescasSem5.Views.vPersona"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="LuisIllescasSem5.Views.vPersona"
-    Title="Persona">
+    Title="Gestión de Personas"
+    BackgroundColor="#F5F6FA">
 
-    <VerticalStackLayout Padding="20" Spacing="10">
+    <ScrollView>
+        <VerticalStackLayout Padding="18,10,18,18" Spacing="16">
 
-        <Label 
-            Text="CRUD EN SQLITE: Persona"
-            FontSize="20"
-            TextColor="Blue"
-            HorizontalOptions="Center" />
+            <!-- ENCABEZADO SUPERIOR -->
+            <Border
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                BackgroundColor="BlanchedAlmond"
+                Padding="15">
 
-        <Entry 
-            x:Name="txtNombre"
-            Placeholder="Ingresa el nombre" />
+                <Grid ColumnDefinitions="80,*" ColumnSpacing="15">
 
-        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-            <Button 
-                Grid.Column="0"
-                Text="Agregar persona"
-                BackgroundColor="#9B59B6"
-                TextColor="White"
-                Clicked="btnInsertar_Clicked" />
+                    <!-- IMAGEN CIRCULAR -->
+                    <Border
+                        Grid.Column="0"
+                        WidthRequest="70"
+                        HeightRequest="70"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 35"
+                        BackgroundColor="#EDE9FF"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
 
-            <Button 
-                Grid.Column="1"
-                Text="Listar personas"
-                BackgroundColor="#9B59B6"
-                TextColor="White"
-                Clicked="btnListar_Clicked" />
-        </Grid>
+                        <Image
+                            Source="persona.jpg"
+                            Aspect="AspectFill" />
 
-        <CollectionView x:Name="listaPersonas">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Grid ColumnDefinitions="40,*,*,Auto" Padding="5" ColumnSpacing="8">
+                    </Border>
 
-                        <Label 
+                    <!-- TEXTO DEL ENCABEZADO -->
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Spacing="4"
+                        VerticalOptions="Center">
+
+                        <Label
+                            Text="Gestión de Personas"
+                            FontSize="25"
+                            FontAttributes="Bold"
+                            TextColor="#23233B" />
+
+                        <Label
+                            x:Name="lblTotal"
+                            Text="0 registros"
+                            FontSize="14"
+                            TextColor="#6E6E8A" />
+
+                    </VerticalStackLayout>
+
+                </Grid>
+            </Border>
+
+            <!-- CONTENEDOR DE LISTA -->
+            <Border
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                BackgroundColor="BlanchedAlmond"
+                Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Listado de Personas"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#23233B" />
+
+                    <!-- CABECERA -->
+                    <Grid
+                        ColumnDefinitions="0.8*,1.4*,1.4*,0.8*"
+                        BackgroundColor="#86CFB6"
+                        Padding="10">
+
+                        <Label
+                            Text="Código"
                             Grid.Column="0"
-                            Text="{Binding Id}"
-                            VerticalOptions="Center" />
+                            FontAttributes="Bold"
+                            TextColor="#23233B"
+                            HorizontalTextAlignment="Center" />
 
-                        <Label 
+                        <Label
+                            Text="Nombre"
                             Grid.Column="1"
-                            Text="{Binding Nombre}"
-                            VerticalOptions="Center" />
+                            FontAttributes="Bold"
+                            TextColor="#23233B"
+                            HorizontalTextAlignment="Center" />
 
-                        <Label 
+                        <Label
+                            Text="Apellido"
                             Grid.Column="2"
-                            Text="{Binding Telefono}"
-                            VerticalOptions="Center" />
+                            FontAttributes="Bold"
+                            TextColor="#23233B"
+                            HorizontalTextAlignment="Center" />
 
-                        <Button 
+                        <Label
+                            Text="Edad"
                             Grid.Column="3"
-                            Text="Eliminar"
-                            BackgroundColor="#E74C3C"
-                            TextColor="White"
-                            CommandParameter="{Binding .}"
-                            Clicked="btnEliminar_Clicked" />
+                            FontAttributes="Bold"
+                            TextColor="#23233B"
+                            HorizontalTextAlignment="Center" />
 
                     </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
 
-    </VerticalStackLayout>
+                    <!-- LISTA -->
+                    <CollectionView
+                        x:Name="cvPersonas"
+                        SelectionMode="Single"
+                        SelectionChanged="cvPersonas_SelectionChanged"
+                        EmptyView="No hay personas registradas.">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border
+                                    Stroke="#E4E5EF"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 16"
+                                    BackgroundColor="#E4E5EF"
+                                    Padding="10"
+                                    Margin="0,3">
+
+                                    <Grid ColumnDefinitions="0.8*,1.4*,1.4*,0.8*">
+
+                                        <Label
+                                            Text="{Binding Codigo}"
+                                            Grid.Column="0"
+                                            FontSize="14"
+                                            TextColor="#3B3B52"
+                                            HorizontalTextAlignment="Center"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Text="{Binding Nombre}"
+                                            Grid.Column="1"
+                                            FontSize="14"
+                                            FontAttributes="Bold"
+                                            TextColor="#35354D"
+                                            HorizontalTextAlignment="Center"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Text="{Binding Apellido}"
+                                            Grid.Column="2"
+                                            FontSize="14"
+                                            TextColor="#55556F"
+                                            HorizontalTextAlignment="Center"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Text="{Binding Edad}"
+                                            Grid.Column="3"
+                                            FontSize="14"
+                                            FontAttributes="Bold"
+                                            TextColor="#55556F"
+                                            HorizontalTextAlignment="Center"
+                                            VerticalTextAlignment="Center" />
+
+                                    </Grid>
+                                </Border>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!-- BOTÓN AGREGAR -->
+                    <Button
+                        Text="+ Agregar persona"
+                        BackgroundColor="#86CFB6"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        HeightRequest="55"
+                        CornerRadius="18"
+                        Margin="0,10,0,0"
+                        Clicked="btnAgregar_Clicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>

@@ -1,70 +1,47 @@
 using LuisIllescasSem5.Models;
-using LuisIllescasSem5.Repositories;
 
 namespace LuisIllescasSem5.Views;
 
 public partial class vPersona : ContentPage
 {
-    private readonly PersonaRepository _repo;
-
     public vPersona()
     {
         InitializeComponent();
-        _repo = new PersonaRepository();
     }
 
-    private async void btnInsertar_Clicked(object sender, EventArgs e)
+    protected override async void OnAppearing()
     {
-        if (string.IsNullOrWhiteSpace(txtNombre.Text))
-        {
-            await DisplayAlert("Aviso", "Ingrese nombre", "OK");
-            return;
-        }
+        base.OnAppearing();
 
-        Persona persona = new Persona
-        {
-            Nombre = txtNombre.Text.Trim(),
-        };
+        await CargarPersonas();
 
-        await _repo.GuardarPersona(persona);
-
-        await DisplayAlert("Info", "Persona guardada correctamente", "OK");
-
-        txtNombre.Text = string.Empty;
-
-        await CargarLista();
+        cvPersonas.SelectedItem = null;
     }
 
-    private async void btnListar_Clicked(object sender, EventArgs e)
+    private async Task CargarPersonas()
     {
-        await CargarLista();
+        var lista = await App.PersonaRepo.ObtenerPersonas();
+
+        cvPersonas.ItemsSource = lista;
+
+        lblTotal.Text = $"{lista.Count} registros";
     }
 
-    private async Task CargarLista()
+    private async void btnAgregar_Clicked(object sender, EventArgs e)
     {
-        listaPersonas.ItemsSource = await _repo.ObtenerPersonas();
+        await Shell.Current.GoToAsync(nameof(vAgregarPersona));
     }
 
-    private async void btnEliminar_Clicked(object sender, EventArgs e)
+    private async void cvPersonas_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        Button boton = sender as Button;
-        Persona persona = boton?.CommandParameter as Persona;
-
-        if (persona == null)
+        if (e.CurrentSelection.Count == 0)
             return;
 
-        bool confirmar = await DisplayAlert(
-            "Eliminar",
-            $"¿Eliminar a {persona.Nombre}?",
-            "Sí",
-            "No"
-        );
+        Persona personaSeleccionada = e.CurrentSelection.FirstOrDefault() as Persona;
 
-        if (confirmar)
-        {
-            await _repo.EliminarPersona(persona);
-            await DisplayAlert("Info", "Persona eliminada correctamente", "OK");
-            await CargarLista();
-        }
+        if (personaSeleccionada == null)
+            return;
+
+        await Shell.Current.GoToAsync($"{nameof(vActElim)}?codigo={personaSeleccionada.Codigo}");
     }
 }

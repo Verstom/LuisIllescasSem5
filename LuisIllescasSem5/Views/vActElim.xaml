@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LuisIllescasSem5.Views.vActElim"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="vActElim"
+    BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="35" Spacing="25">
+
+            <Label
+                Text="Actualizar / Eliminar"
+                FontSize="24"
+                TextColor="#CFCFCF"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="Actualizar Persona"
+                FontSize="20"
+                TextColor="Black"
+                HorizontalOptions="Center"
+                Margin="0,30,0,15" />
+
+            <Grid ColumnDefinitions="90,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto"
+                  RowSpacing="15">
+
+                <Label
+                    Text="Código"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    TextColor="Black"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="txtCodigo"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    IsReadOnly="True"
+                    TextColor="Black"
+                    BackgroundColor="White" />
+
+                <Label
+                    Text="Nombre"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    TextColor="Black"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="txtNombre"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    TextColor="Black"
+                    BackgroundColor="White" />
+
+                <Label
+                    Text="Apellido"
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    TextColor="Black"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="txtApellido"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    TextColor="Black"
+                    BackgroundColor="White" />
+
+                <Label
+                    Text="Edad"
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    TextColor="Black"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="txtEdad"
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Keyboard="Numeric"
+                    TextColor="Black"
+                    BackgroundColor="White" />
+
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                <Button
+                    Text="Actualizar"
+                    Grid.Column="0"
+                    BackgroundColor="#5B4BE7"
+                    TextColor="White"
+                    CornerRadius="6"
+                    HeightRequest="45"
+                    Clicked="btnActualizar_Clicked" />
+
+                <Button
+                    Text="Eliminar"
+                    Grid.Column="1"
+                    BackgroundColor="#E53935"
+                    TextColor="White"
+                    CornerRadius="6"
+                    HeightRequest="45"
+                    Clicked="btnEliminar_Clicked" />
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

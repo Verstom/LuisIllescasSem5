@@ -1,44 +1,43 @@
 ﻿using SQLite;
 using LuisIllescasSem5.Models;
-using LuisIllescasSem5.Utils;
 
 namespace LuisIllescasSem5.Repositories
 {
     public class PersonaRepository
     {
-        private readonly SQLiteAsyncConnection database;
+        private readonly SQLiteAsyncConnection _database;
 
-        public PersonaRepository()
+        public PersonaRepository(string dbPath)
         {
-            string dbPath = FileAccessHelper.GetLocalFilePath("persona.db3");
-
-            database = new SQLiteAsyncConnection(dbPath);
-            database.CreateTableAsync<Persona>().Wait();
-        }
-
-        public Task<int> GuardarPersona(Persona persona)
-        {
-            return database.InsertAsync(persona);
+            _database = new SQLiteAsyncConnection(dbPath);
+            _database.CreateTableAsync<Persona>().Wait();
         }
 
         public Task<List<Persona>> ObtenerPersonas()
         {
-            return database.Table<Persona>().ToListAsync();
+            return _database.Table<Persona>().ToListAsync();
+        }
+
+        public Task<Persona> ObtenerPersonaPorCodigo(int codigo)
+        {
+            return _database.Table<Persona>()
+                .Where(p => p.Codigo == codigo)
+                .FirstOrDefaultAsync();
+        }
+
+        public Task<int> AgregarPersona(Persona persona)
+        {
+            return _database.InsertAsync(persona);
+        }
+
+        public Task<int> ActualizarPersona(Persona persona)
+        {
+            return _database.UpdateAsync(persona);
         }
 
         public Task<int> EliminarPersona(Persona persona)
         {
-            return database.DeleteAsync(persona);
-        }
-
-        public async Task ReiniciarIdSiTablaEstaVacia()
-        {
-            int total = await database.Table<Persona>().CountAsync();
-
-            if (total == 0)
-            {
-                await database.ExecuteAsync("DELETE FROM sqlite_sequence WHERE name = 'Persona'");
-            }
+            return _database.DeleteAsync(persona);
         }
     }
 }

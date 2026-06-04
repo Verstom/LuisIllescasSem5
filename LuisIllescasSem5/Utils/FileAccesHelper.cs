@@ -1,6 +1,6 @@
 ﻿namespace LuisIllescasSem5.Utils
 {
-    public static class FileAccessHelper
+    public static class FileAccesHelper
     {
         public static string GetLocalFilePath(string filename)
         {
